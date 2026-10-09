@@ -11,9 +11,13 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.navigation.Navigation
+import com.example.myweatherapp.models.WeatherDaily
 import com.example.myweatherapp.models.WeatherNow
+import com.example.myweatherapp.ui.Navigation
 import com.example.myweatherapp.ui.screens.NowWeatherScreen
 import com.example.myweatherapp.ui.theme.MyWeatherAppTheme
+import java.util.Date
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -25,7 +29,7 @@ class MainActivity : ComponentActivity() {
 
                 val weather = WeatherNow(
                     temperature = 6,
-                    resourceId = R.drawable.cloudy,
+                    resourceId = R.drawable.lightcloudy,
                     forecast = "Overcast",
                     speed = 18,
                     direction = "SW",
@@ -33,8 +37,49 @@ class MainActivity : ComponentActivity() {
                     feelsLike = 2
                 )
 
+
+                val dailyForecast = listOf(
+                    WeatherDaily(
+                        date = Date(),
+                        location = "Halifax, Nova Scotia",
+                        forecast = "Cloudy",
+                        rainChance = 40,
+                        rainAmount = 2,
+                        humidity = 70,
+                        tempHigh = 10,
+                        tempLow = 4,
+                        maxWindSpeed = 22,
+                        resourceId = R.drawable.darkpartcloudy
+                    ),
+                    WeatherDaily(
+                        date = Date(),
+                        location = "Halifax, Nova Scotia",
+                        forecast = "Rain",
+                        rainChance = 80,
+                        rainAmount = 12,
+                        humidity = 90,
+                        tempHigh = 8,
+                        tempLow = 3,
+                        maxWindSpeed = 35,
+                        resourceId = R.drawable.darkrain
+                    ),
+                    WeatherDaily(
+                        date = Date(),
+                        location = "Halifax, Nova Scotia",
+                        forecast = "Sunny",
+                        rainChance = 10,
+                        rainAmount = 0,
+                        humidity = 50,
+                        tempHigh = 12,
+                        tempLow = 5,
+                        maxWindSpeed = 15,
+                        resourceId = R.drawable.darksun
+                    )
+                )
+
+
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    NowWeatherScreen(innerPadding, weather)
+                    Navigation( weather,dailyForecast)
                 }
             }
         }
