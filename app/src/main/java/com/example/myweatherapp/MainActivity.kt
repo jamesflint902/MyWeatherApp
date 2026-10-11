@@ -29,8 +29,8 @@ class MainActivity : ComponentActivity() {
 
                 val weather = WeatherNow(
                     temperature = 6,
-                    resourceId = R.drawable.lightcloudy,
-                    forecast = "Overcast",
+                    resourceId = R.drawable.lightrain,
+                    forecast = "Raining",
                     speed = 18,
                     direction = "SW",
                     location = "Halifax, Nova Scotia",
@@ -49,19 +49,19 @@ class MainActivity : ComponentActivity() {
                         tempHigh = 10,
                         tempLow = 4,
                         maxWindSpeed = 22,
-                        resourceId = R.drawable.darkpartcloudy
+                        resourceId = R.drawable.lightcloudy
                     ),
                     WeatherDaily(
                         date = Date(),
                         location = "Halifax, Nova Scotia",
-                        forecast = "Rain",
+                        forecast = "Thunderstorm",
                         rainChance = 80,
                         rainAmount = 12,
                         humidity = 90,
                         tempHigh = 8,
                         tempLow = 3,
                         maxWindSpeed = 35,
-                        resourceId = R.drawable.darkrain
+                        resourceId = R.drawable.lightthunder
                     ),
                     WeatherDaily(
                         date = Date(),
@@ -73,7 +73,7 @@ class MainActivity : ComponentActivity() {
                         tempHigh = 12,
                         tempLow = 5,
                         maxWindSpeed = 15,
-                        resourceId = R.drawable.darksun
+                        resourceId = R.drawable.lightsun
                     )
                 )
 

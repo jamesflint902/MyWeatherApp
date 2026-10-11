@@ -57,11 +57,11 @@ fun Navigation(weatherNow: WeatherNow, dailyForecast: List<WeatherDaily>) {
                 title = {
                     //rerender index changes
                     if(selectedIndex == 0){
-                        Text("Weather Now",
+                        Text("WeatherNow",
                             color = Color(0xFFE0E5EB))
                     }
                     else if(selectedIndex == 1){
-                        Text("3 Day Forecast",
+                        Text("3DayForecast",
                             color = Color(0xFFE0E5EB))
                     }
 
@@ -105,7 +105,7 @@ fun Navigation(weatherNow: WeatherNow, dailyForecast: List<WeatherDaily>) {
                 NavigationBarItem(
 
                     icon = { Icon(painter = painterResource(R.drawable.threeday), contentDescription = "icon!")},
-                    label = { Text("3 Day Forecast",
+                    label = { Text("3Day",
                         color = Color(0xFFE0E5EB)) },
 
                     selected = selectedIndex == 1,

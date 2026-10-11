@@ -39,7 +39,7 @@ fun NowWeatherScreen(innerPadding: PaddingValues, weather: WeatherNow) {
     ) {
 
         Text(
-            text = "Weather Now",
+            text = "Its Kinnd of Cold Out",
             color = Color(0xFFE0E5EB),
             fontSize = 26.sp,
             fontWeight = FontWeight.Bold
@@ -62,7 +62,7 @@ fun NowWeatherScreen(innerPadding: PaddingValues, weather: WeatherNow) {
                 Image(
                     painter = painterResource(id = weather.resourceId),
                     contentDescription = weather.forecast,
-                    modifier = Modifier.size(120.dp)
+                    modifier = Modifier.size(180.dp)
                 )
 
                 Spacer(Modifier.height(16.dp))
