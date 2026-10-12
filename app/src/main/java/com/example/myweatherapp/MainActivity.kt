@@ -4,18 +4,21 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+
+
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
-import androidx.navigation.Navigation
+
 import com.example.myweatherapp.models.WeatherDaily
 import com.example.myweatherapp.models.WeatherNow
 import com.example.myweatherapp.ui.Navigation
-import com.example.myweatherapp.ui.screens.NowWeatherScreen
+
 import com.example.myweatherapp.ui.theme.MyWeatherAppTheme
 import java.util.Date
 
@@ -25,7 +28,11 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
 
         setContent {
-            MyWeatherAppTheme {
+
+            var darkMode by remember { mutableStateOf(false) }
+
+
+            MyWeatherAppTheme(darkTheme = darkMode) {
 
                 val weather = WeatherNow(
                     temperature = 6,
@@ -36,7 +43,6 @@ class MainActivity : ComponentActivity() {
                     location = "Halifax, Nova Scotia",
                     feelsLike = 2
                 )
-
 
                 val dailyForecast = listOf(
                     WeatherDaily(
@@ -77,15 +83,20 @@ class MainActivity : ComponentActivity() {
                     )
                 )
 
-
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Navigation( weather,dailyForecast)
+                Scaffold(
+                    modifier = Modifier.fillMaxSize()
+                ) { innerPadding ->
+                    Navigation(
+                        weatherNow = weather,
+                        dailyForecast = dailyForecast,
+                        darkMode = darkMode,
+                        onToggleTheme = { darkMode = !darkMode }
+                    )
                 }
             }
         }
     }
 }
-
 //@Composable
 //fun Greeting(name: String, modifier: Modifier = Modifier) {
 //    Text(

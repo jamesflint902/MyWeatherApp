@@ -8,6 +8,7 @@ import androidx.compose.material.icons.filled.AccessAlarms
 import androidx.compose.material.icons.filled.AccessTime
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarDefaults
@@ -41,7 +42,12 @@ import com.example.myweatherapp.ui.screens.NowWeatherScreen
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun Navigation(weatherNow: WeatherNow, dailyForecast: List<WeatherDaily>) {
+fun Navigation(
+    weatherNow: WeatherNow,
+    dailyForecast: List<WeatherDaily>,
+    darkMode: Boolean,
+    onToggleTheme: () -> Unit
+) {
 
     val navController = rememberNavController()
     var selectedIndex by remember { mutableIntStateOf(0) }
@@ -55,16 +61,24 @@ fun Navigation(weatherNow: WeatherNow, dailyForecast: List<WeatherDaily>) {
                 ),
 
                 title = {
-                    //rerender index changes
-                    if(selectedIndex == 0){
-                        Text("WeatherNow",
-                            color = Color(0xFFE0E5EB))
+                    if (selectedIndex == 0) {
+                        Text("WeatherNow", color = Color(0xFFE0E5EB))
+                    } else if (selectedIndex == 1) {
+                        Text("3DayForecast", color = Color(0xFFE0E5EB))
                     }
-                    else if(selectedIndex == 1){
-                        Text("3DayForecast",
-                            color = Color(0xFFE0E5EB))
-                    }
+                },
 
+                actions = {
+                    IconButton(onClick = onToggleTheme) {
+                        Icon(
+                            painter = painterResource(
+                                id = if (darkMode) R.drawable.lightcloudy
+                                        else R.drawable.darkcloud
+                            ),
+                            contentDescription = "Toggle Theme",
+                            tint = Color(0xFFE0E5EB)
+                        )
+                    }
                 }
             )
         },

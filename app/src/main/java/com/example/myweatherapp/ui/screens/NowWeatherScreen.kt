@@ -15,11 +15,11 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -32,27 +32,27 @@ fun NowWeatherScreen(innerPadding: PaddingValues, weather: WeatherNow) {
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xFF0D1B2A))
+            .background(MaterialTheme.colorScheme.background)
             .padding(innerPadding)
             .padding(20.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
 
         Text(
-            text = "Its Kinnd of Cold Out",
-            color = Color(0xFFE0E5EB),
-            fontSize = 26.sp,
-            fontWeight = FontWeight.Bold
+            text = "${weather.location} ",
+            color = MaterialTheme.colorScheme.onBackground,
+            fontSize = 24.sp,
+            fontWeight = FontWeight.Medium
         )
 
-        Spacer(Modifier.height(20.dp))
+        Spacer(Modifier.height(24.dp))
 
         Card(
             modifier = Modifier.fillMaxWidth(),
             colors = CardDefaults.cardColors(
-                containerColor = Color(0xFF1B263B)
+                containerColor = MaterialTheme.colorScheme.surface
             ),
-            shape = RoundedCornerShape(24.dp)
+            shape = RoundedCornerShape(20.dp)
         ) {
             Column(
                 modifier = Modifier.padding(24.dp),
@@ -62,39 +62,44 @@ fun NowWeatherScreen(innerPadding: PaddingValues, weather: WeatherNow) {
                 Image(
                     painter = painterResource(id = weather.resourceId),
                     contentDescription = weather.forecast,
-                    modifier = Modifier.size(180.dp)
+                    modifier = Modifier.size(160.dp)
+                )
+
+                Spacer(Modifier.height(20.dp))
+
+                Text(
+                    text = weather.forecast,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    fontSize = 20.sp,
+                    fontWeight = FontWeight.Medium
                 )
 
                 Spacer(Modifier.height(16.dp))
 
-                Text(weather.location,
-                    color = Color(0xFFE0E5EB), fontSize = 18.sp)
-                Text(weather.forecast,
-                    color = Color(0xFFE0E5EB), fontSize = 22.sp)
-
-                Spacer(Modifier.height(12.dp))
-
                 Text(
-                    "${weather.temperature}°C",
-                    color = Color(0xFF415A77),
-                    fontSize = 52.sp,
+                    text = "${weather.temperature}°C",
+                    color = MaterialTheme.colorScheme.primary,
+                    fontSize = 56.sp,
                     fontWeight = FontWeight.Bold
                 )
 
                 Text(
-                    "Feels like ${weather.feelsLike}°C",
-                    color = Color(0xFFE0E5EB),
+                    text = "Feels like ${weather.feelsLike}°C",
+                    color = MaterialTheme.colorScheme.onSurface,
                     fontSize = 16.sp
                 )
 
-                Spacer(Modifier.height(20.dp))
+                Spacer(Modifier.height(24.dp))
 
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
-                    Text("Wind", color = Color(0xFFE0E5EB))
-                    Text("${weather.direction} ${weather.speed} kph", color = Color(0xFFE0E5EB))
+                    Text("Wind", color = MaterialTheme.colorScheme.onSurface, fontSize = 16.sp)
+                    Text("${weather.direction} ${weather.speed} kph",
+                        color = MaterialTheme.colorScheme.onSurface,
+                        fontSize = 16.sp
+                    )
                 }
             }
         }

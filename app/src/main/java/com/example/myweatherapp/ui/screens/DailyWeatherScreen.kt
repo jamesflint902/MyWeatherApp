@@ -14,13 +14,13 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Card // look into
+import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -34,19 +34,19 @@ fun DailyWeatherScreen(innerPadding: PaddingValues, dailyForecast: List<WeatherD
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xFF0D1B2A))
+            .background(MaterialTheme.colorScheme.background)
             .padding(innerPadding)
             .padding(20.dp)
     ) {
 
         Text(
-            text = "Upcoming Weather Report!",
-            color = Color(0xFFE0E5EB),
-            fontSize = 26.sp,
-            fontWeight = FontWeight.Bold
+            text = "${dailyForecast.firstOrNull()?.location ?: ""} ",
+            color = MaterialTheme.colorScheme.onBackground,
+            fontSize = 24.sp,
+            fontWeight = FontWeight.Medium
         )
 
-        Spacer(Modifier.height(20.dp))
+        Spacer(Modifier.height(24.dp))
 
         LazyColumn(
             modifier = Modifier.fillMaxWidth()
@@ -59,9 +59,9 @@ fun DailyWeatherScreen(innerPadding: PaddingValues, dailyForecast: List<WeatherD
                         .fillMaxWidth()
                         .padding(vertical = 12.dp),
                     colors = CardDefaults.cardColors(
-                        containerColor = Color(0xFF1B263B)
+                        containerColor = MaterialTheme.colorScheme.surface
                     ),
-                    shape = RoundedCornerShape(24.dp)
+                    shape = RoundedCornerShape(20.dp)
                 ) {
 
                     Row(
@@ -75,33 +75,50 @@ fun DailyWeatherScreen(innerPadding: PaddingValues, dailyForecast: List<WeatherD
                             modifier = Modifier.weight(1f)
                         ) {
 
-                            Text(day.location,
-                                color = Color(0xFFE0E5EB),
-                                fontSize = 18.sp)
-
                             val formattedDate = SimpleDateFormat("EEE, MMM d", Locale.CANADA)
                                 .format(day.date)
 
-                            Text(formattedDate,
-                                color = Color(0xFFE0E5EB),
-                                fontSize = 16.sp)
+                            Text(
+                                text = formattedDate,
+                                color = MaterialTheme.colorScheme.onSurface,
+                                fontSize = 18.sp,
+                                fontWeight = FontWeight.Medium
+                            )
 
-                            Text(day.forecast,
-                                color = Color(0xFFE0E5EB),
+                            Spacer(Modifier.height(12.dp))
+
+                            Text(
+                                text = day.forecast,
+                                color = MaterialTheme.colorScheme.onSurface,
                                 fontSize = 20.sp,
-                                modifier = Modifier.padding(vertical = 12.dp))
+                                fontWeight = FontWeight.Medium
+                            )
 
-                            Text("High: ${day.tempHigh}°C   Low: ${day.tempLow}°C",
-                                color = Color(0xFFE0E5EB))
+                            Spacer(Modifier.height(16.dp))
 
-                            Text("Rain: ${day.rainChance}% (${day.rainAmount} mm)",
-                                color = Color(0xFFE0E5EB))
+                            Text(
+                                text = "High: ${day.tempHigh}°C   Low: ${day.tempLow}°C",
+                                color = MaterialTheme.colorScheme.onSurface,
+                                fontSize = 16.sp
+                            )
 
-                            Text("Humidity: ${day.humidity}%",
-                                color = Color(0xFFE0E5EB))
+                            Text(
+                                text = "Rain: ${day.rainChance}% (${day.rainAmount} mm)",
+                                color = MaterialTheme.colorScheme.onSurface,
+                                fontSize = 16.sp
+                            )
 
-                            Text("Wind: ${day.maxWindSpeed} kph",
-                                color = Color(0xFFE0E5EB))
+                            Text(
+                                text = "Humidity: ${day.humidity}%",
+                                color = MaterialTheme.colorScheme.onSurface,
+                                fontSize = 16.sp
+                            )
+
+                            Text(
+                                text = "Wind: ${day.maxWindSpeed} kph",
+                                color = MaterialTheme.colorScheme.onSurface,
+                                fontSize = 16.sp
+                            )
                         }
 
                         Image(
@@ -109,7 +126,7 @@ fun DailyWeatherScreen(innerPadding: PaddingValues, dailyForecast: List<WeatherD
                             contentDescription = day.forecast,
                             modifier = Modifier
                                 .size(96.dp)
-                                .padding(start = 12.dp)
+                                .padding(start = 16.dp)
                         )
                     }
                 }
