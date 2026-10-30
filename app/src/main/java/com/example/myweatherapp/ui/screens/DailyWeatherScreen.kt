@@ -35,12 +35,12 @@ fun DailyWeatherScreen(innerPadding: PaddingValues, dailyForecast: List<WeatherD
         modifier = Modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
-            .padding(innerPadding)
+//            .padding(innerPadding)
             .padding(20.dp)
     ) {
 
         Text(
-            text = "${dailyForecast.firstOrNull()?.location ?: ""} ",
+            text = "Halifax, Nova Scotia",
             color = MaterialTheme.colorScheme.onBackground,
             fontSize = 24.sp,
             fontWeight = FontWeight.Medium

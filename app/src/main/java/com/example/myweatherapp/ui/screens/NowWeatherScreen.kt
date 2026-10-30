@@ -96,7 +96,8 @@ fun NowWeatherScreen(innerPadding: PaddingValues, weather: WeatherNow) {
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
                     Text("Wind", color = MaterialTheme.colorScheme.onSurface, fontSize = 16.sp)
-                    Text("${weather.direction} ${weather.speed} kph",
+                    Text(
+                        "${weather.direction} ${weather.speed} kph",
                         color = MaterialTheme.colorScheme.onSurface,
                         fontSize = 16.sp
                     )

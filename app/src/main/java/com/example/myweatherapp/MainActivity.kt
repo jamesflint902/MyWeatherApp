@@ -86,6 +86,7 @@ class MainActivity : ComponentActivity() {
                 Scaffold(
                     modifier = Modifier.fillMaxSize()
                 ) { innerPadding ->
+
                     Navigation(
                         weatherNow = weather,
                         dailyForecast = dailyForecast,
