@@ -13,3 +13,5 @@ data class Current(
     val temp_c: Double,
     val humidity: Int
 )
+
+//data class
