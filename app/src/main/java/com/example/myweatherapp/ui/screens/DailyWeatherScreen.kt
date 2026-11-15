@@ -74,7 +74,7 @@ fun DailyWeatherScreen(
 //            fontWeight = FontWeight.Medium
 //        )
 //
-//        Spacer(Modifier.height(24.dp))
+//        Spacer(Modifier.height(24.dp)
 
         LazyColumn(
             modifier = Modifier.fillMaxWidth()
