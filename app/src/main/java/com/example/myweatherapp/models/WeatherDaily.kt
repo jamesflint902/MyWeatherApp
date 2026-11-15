@@ -1,12 +1,11 @@
 package com.example.myweatherapp.models
 
-import java.util.Date
 
 data class WeatherDaily (
 
-        val date: Date,
+        val date: String,
 
-        val location: String,
+        //val location: String,
 
         val forecast: String,
 

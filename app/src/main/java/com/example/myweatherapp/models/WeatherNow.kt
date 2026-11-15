@@ -14,5 +14,12 @@ data class WeatherNow(
 
     val location: String,
 
-    val feelsLike: Int
+    val feelsLike: Int,
+
+    val humidity: Int,
+
+    val rainChance: Int,
+
+    val rainAmount: Int
+
 )
