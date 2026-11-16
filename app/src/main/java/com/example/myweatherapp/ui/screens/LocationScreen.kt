@@ -40,6 +40,26 @@ fun LocationScreen(
     ) {
 
         Text(
+            text = "MY LOCATION",
+            style = MaterialTheme.typography.labelLarge
+        )
+
+        Spacer(
+            modifier = Modifier.height(8.dp)
+        )
+
+        Button(
+            onClick = {
+                viewModel.refreshLocation()
+            },
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text(viewModel.myLocationName)
+        }
+
+        Spacer(Modifier.height(24.dp))
+
+        Text(
             text = "Search City",
             style = MaterialTheme.typography.titleLarge
         )
@@ -54,7 +74,7 @@ fun LocationScreen(
                 city = it
             },
             label = {
-                Text("Canadian City")
+                Text("Canadian Only")
             },
             modifier = Modifier.fillMaxWidth()
         )

@@ -32,6 +32,9 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         private set
 
 
+    var myLocationName by mutableStateOf("")
+        private set
+
     private val prefs =
         app.getSharedPreferences(
             "weather_prefs",
@@ -54,7 +57,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                 location = result
                 //call function to get weather!! here
                 location?.let {
-                    getWeather("${it.latitude},${it.longitude}")
+                    getWeather("${it.latitude},${it.longitude}",isGpsLocation = true)
                 }
                 val latlng = "lat: ${location?.latitude}, lng: ${location?.longitude}"
                 Log.i("MainViewModel", "Phone is location at $latlng.")
@@ -68,7 +71,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         .build()
         .create(WeatherApi::class.java) // Interface
 
-    fun getWeather(query: String) {
+    fun getWeather(query: String,isGpsLocation: Boolean = false) {
         // Launch co-routine
         viewModelScope.launch {
             //put inside a try catch to get errors
@@ -76,6 +79,9 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             try {
                 weather = api.getWeather(BuildConfig.API_KEY, query)
                 error = null
+                if (isGpsLocation) {
+                    myLocationName = weather?.location?.name ?: ""
+                }
             } catch (e: Exception) {
                 Log.e("MainViewModel", e.toString())
                 error = "The Weather $query was not found"
